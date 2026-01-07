@@ -1,0 +1,87 @@
+<!--Test Commits-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jordan Website</title>
+    <!--DELETE AFTER. TEMP STYLE-->
+    <style>
+      html,
+      body,
+      canvas {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-size: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!--DELETE AFTER. TEMP SCRIPT-->
+    <script src="https://cdn.jsdelivr.net/npm/three-js@79.0.0/three.min.js"></script>
+    <!--DELETE AFTER. TEMP SCRIPT-->
+    <script>
+      //3D SCENE FILLS THE SCREEN
+      const WIDTH = window.innerWidth;
+      const HEIGHT = window.innerHeight;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true }); //THE 3D MODEL ENGINE
+      renderer.setSize(WIDTH, HEIGHT); //SET THE SIZE OF THE RENDERER
+      renderer.setClearColor(0x000000, 1); //SET THE BACKGROUND COLOR OF THE RENDERER
+      document.body.appendChild(renderer.domElement); //ADD THE RENDERER TO THE HTML DOCUMENT BODY
+
+      const scene = new THREE.Scene(); //CONTAINER THAT HOLDS ALL OBJECTS, LIGHTS, AND CAMERAS
+
+      //MIMIC THE HUMAN EYE
+      const camera = new THREE.PerspectiveCamera(
+        70, //FOV
+        WIDTH / HEIGHT, //ASPECT RATIO
+        0.1, //NEAR PLANE (Objects closer or further than this won't be drawn)
+        10000
+      );
+
+      camera.position.z = 50; //MOVE THE CAMERA BACK SO WE CAN VIEW THE SCENE
+      scene.add(camera); //ADD THE CAMERA TO THE SCENE
+
+      const boxGeometry = new THREE.BoxGeometry(10, 10, 10); //CREATE A CUBE GEOMETRY
+      const basicMaterial = new THREE.MeshBasicMaterial({ color: 0x0095dd }); //BASIC MATERIAL THAT WILL NOT REACT TO LIGHTING
+      const cube = new THREE.Mesh(boxGeometry, basicMaterial); //CREATE A MESH BY COMBINING GEOMETRY AND MATERIAL
+      cube.position.x = -25; //MOVE THE CUBE TO THE LEFT
+      cube.rotation.set(0.4, 0.2, 0); //ROTATE THE CUBE
+      scene.add(cube); //ADD THE CUBE TO THE SCENE
+
+      const torusGeometry = new THREE.TorusGeometry(7, 1, 16, 32); //CREATE A TORUS GEOMETRY
+      const phongMaterial = new THREE.MeshPhongMaterial({ color: 0xff9500 }); //PHONG MATERIAL THAT WILL REACT TO LIGHTING
+      const torus = new THREE.Mesh(torusGeometry, phongMaterial); //CREATE A MESH BY COMBINING GEOMETRY AND MATERIAL
+      torus.rotation.set(0.5, 0.5, 0); //ROTATE THE TORUS
+      scene.add(torus); //ADD THE TORUS TO THE SCENE
+
+      const strangeGeometry = new THREE.DodecahedronGeometry(7); //CREATE A DODECAHEDRON GEOMETRY
+      const lambertMaterial = new THREE.MeshLambertMaterial({
+        //LAMBERT MATERIAL THAT WILL REACT TO LIGHTING
+        color: 0xeaeff2,
+      });
+      const dodecahedron = new THREE.Mesh(strangeGeometry, lambertMaterial); //CREATE A MESH BY COMBINING GEOMETRY AND MATERIAL
+      dodecahedron.position.x = 25; //MOVE THE DODECAHEDRON TO THE RIGHT
+      scene.add(dodecahedron); //ADD THE DODECAHEDRON TO THE SCENE
+
+      const light = new THREE.PointLight(0xffffff); //CREATE A POINT LIGHT
+      light.position.set(-10, 15, 50); //POSITION THE LIGHT
+      scene.add(light); //ADD THE LIGHT TO THE SCENE
+
+      let t = 0; //TIME VARIABLE FOR ANIMATION
+      //ANIMATION LOOP
+      function render() {
+        t += 0.01; //INCREMENT TIME VARIABLE
+        requestAnimationFrame(render); //REQUEST THE NEXT FRAME
+        cube.rotation.y += 0.01; //ROTATE THE CUBE
+        torus.scale.y = Math.abs(Math.sin(t)); //SCALE THE TORUS VERTICALLY BASED ON SINE WAVE
+        dodecahedron.position.y = -7 * Math.sin(t * 2); //MOVE THE DODECAHEDRON UP AND DOWN BASED ON SINE WAVE
+        renderer.render(scene, camera); //RENDER THE SCENE FROM THE PERSPECTIVE OF THE CAMERA
+      }
+      render(); //START THE ANIMATION LOOP
+    </script>
+  </body>
+</html>
